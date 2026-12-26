@@ -4,7 +4,7 @@
   <PropertyGroup>
     <AssemblyName>FAMAS</AssemblyName>
     <RootNamespace>Famas</RootNamespace>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Authors>20fpsguy</Authors>
   </PropertyGroup>
 
@@ -14,6 +14,6 @@
       <ModBundles Include="bundles\**\*.bundle" />
     </ItemGroup>
     <Copy SourceFiles="@(ModBundles)" DestinationFiles="@(ModBundles->'$(ServerModsDir)\$(AssemblyName)\bundles\%(RecursiveDir)%(Filename)%(Extension)')" />
-    <Copy SourceFiles="bundles.json" DestinationFolder="$(ServerModsDir)\$(AssemblyName)" />
+    <Copy SourceFiles="bundles.json;slots.json" DestinationFolder="$(ServerModsDir)\$(AssemblyName)" />
   </Target>
 </Project>

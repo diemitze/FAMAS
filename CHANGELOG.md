@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+### Fixed
+- The carry handle rail and the bottom mount were in each other's slots
+- Parts fit each other as they do in live
+
 ## 1.0.1
 
 ### Added

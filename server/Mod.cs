@@ -145,14 +145,14 @@ public class FamasLoader(
             ("mod_magazine", FilterOf(M4, "mod_magazine"), false),
             ("mod_reciever", Ids(Handguard, PgmpKit), true),
             ("mod_barrel", Ids(Barrel), true),
-            ("mod_mount", Ids(Rail), false),
+            ("mod_mount", Ids(BottomMount), false),
             ("mod_stock", Ids(Cheek), false));
         SetSlots(Barrel, ("mod_muzzle", Ids(MuzzleMount), false));
         SetSlots(MuzzleMount, ("mod_muzzle_000", Ids(Suppressor), false));
         SetSlots(Suppressor);
         SetSlots(Handguard,
             ("mod_bipod", Ids(Bipod), false),
-            ("mod_mount", Ids(BottomMount), false));
+            ("mod_mount", Ids(Rail), false));
         SetSlots(PgmpKit,
             ("mod_bipod", Ids(Bipod), false),
             ("mod_scope", FilterOf("62ebba1fb658e07ef9082b5a", "mod_scope"), false),
@@ -164,6 +164,8 @@ public class FamasLoader(
             ("mod_tactical_001", FilterOf("67110d8d388bded67304ceb4", "mod_tactical"), false));
         SetSlots(Cheek);
         SetSlots(Bipod);
+
+        ApplyLiveSlots();
 
         var gun = templateTable.Items[Gun].Properties!;
         var chamber = gun.Chambers!.First();
@@ -201,6 +203,31 @@ public class FamasLoader(
             lootInjector.Queue(part.Id, new LootSpawn { Mirror = part.Donor, Factor = 0.3 });
         }
         logger.Info($"[FAMAS] rifle and {parts.Length} parts added");
+    }
+
+    // Live's own compatibility lists, see tools/live_slots.py. Slots not listed there keep what was set above
+    private void ApplyLiveSlots()
+    {
+        var path = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location)!, "slots.json");
+        foreach (var (tpl, slots) in JsonNode.Parse(File.ReadAllText(path))!.AsObject())
+        {
+            foreach (var slot in templateTable.Items[tpl].Properties!.Slots ?? [])
+            {
+                if (slots![slot.Name!] is not { } theirs)
+                {
+                    logger.Warning($"[FAMAS] live has no slot {slot.Name} on {tpl}");
+                    continue;
+                }
+
+                slot.Required = theirs["required"]!.GetValue<bool>();
+                slot.Properties!.Filters!.First().Filter = [.. theirs["ids"]!.AsArray().Select(i => new MongoId(i!.GetValue<string>()))];
+            }
+
+            foreach (var missing in slots!.AsObject().Where(l => templateTable.Items[tpl].Properties!.Slots!.All(s => s.Name != l.Key)))
+            {
+                logger.Warning($"[FAMAS] slot {missing.Key} is missing on {tpl}");
+            }
+        }
     }
 
     private void AddMastery()
