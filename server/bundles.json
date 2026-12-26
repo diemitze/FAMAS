@@ -1,0 +1,118 @@
+{
+    "manifest": [
+        {
+            "key": "famas/anims_simple.bundle",
+            "dependencyKeys": []
+        },
+        {
+            "key": "famas/anims_spirit.bundle",
+            "dependencyKeys": []
+        },
+        {
+            "key": "assets/content/items/mods/barrels/barrel_famas_giat_g2_mil_488mm_556x45.bundle",
+            "dependencyKeys": [
+                "assets/commonassets/physics/physicsmaterials.bundle",
+                "assets/systems/effects/smoke.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        },
+        {
+            "key": "assets/content/items/mods/mounts/mount_famas_noname_pgm_g2_picatinny_rail.bundle",
+            "dependencyKeys": [
+                "assets/commonassets/physics/physicsmaterials.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        },
+        {
+            "key": "assets/content/items/mods/mounts/mount_famas_ops_solutions_g2_bottom_mount.bundle",
+            "dependencyKeys": [
+                "assets/commonassets/physics/physicsmaterials.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        },
+        {
+            "key": "assets/content/items/mods/muzzle/muzzle_famas_rds_vortex_long_suppressor_mount.bundle",
+            "dependencyKeys": [
+                "assets/commonassets/physics/physicsmaterials.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        },
+        {
+            "key": "assets/content/items/mods/recievers/reciever_famas_giat_g2_early_type.bundle",
+            "dependencyKeys": [
+                "assets/commonassets/physics/physicsmaterials.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        },
+        {
+            "key": "assets/content/items/mods/recievers/reciever_famas_giat_pgmp_mount_kit.bundle",
+            "dependencyKeys": [
+                "assets/commonassets/physics/physicsmaterials.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        },
+        {
+            "key": "assets/content/items/mods/silencers/silencer_base_rds_vortex_cf22c_556x45.bundle",
+            "dependencyKeys": [
+                "assets/commonassets/physics/physicsmaterials.bundle",
+                "assets/systems/effects/smoke.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        },
+        {
+            "key": "assets/content/items/mods/stocks/stock_famas_giat_g2_cheek.bundle",
+            "dependencyKeys": [
+                "assets/commonassets/physics/physicsmaterials.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        },
+        {
+            "key": "assets/content/weapons/animated_mods/bipods/bipod_famas_giat_famas_g2_std.bundle",
+            "dependencyKeys": [
+                "assets/commonassets/physics/physicsmaterials.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        },
+        {
+            "key": "assets/content/weapons/famas/client_assets.bundle",
+            "dependencyKeys": [
+                "assets/content/weapons/famas/textures/client_assets.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        },
+        {
+            "key": "assets/content/weapons/famas/textures/client_assets.bundle",
+            "dependencyKeys": []
+        },
+        {
+            "key": "assets/content/weapons/famas/weapon_giat_famas_g2_556x45_container.bundle",
+            "dependencyKeys": [
+                "assets/commonassets/physics/physicsmaterials.bundle",
+                "assets/content/audio/blendoptions/assets.bundle",
+                "assets/content/audio/weapons/ak74.bundle",
+                "assets/content/audio/weapons/generic",
+                "famas/anims_simple.bundle",
+                "famas/anims_spirit.bundle",
+                "assets/content/weapons/famas/client_assets.bundle",
+                "assets/content/weapons/famas/textures/client_assets.bundle",
+                "assets/content/weapons/weapon_root_anim_fix.bundle",
+                "assets/content/weapons/wip/kibas tuning prefabs/muzzlejets_templates/default_assets.bundle",
+                "assets/systems/effects/heathaze/defaultheathaze.bundle",
+                "assets/systems/effects/muzzleflash/muzzleflash.bundle",
+                "assets/systems/effects/smoke.bundle",
+                "cubemaps",
+                "shaders"
+            ]
+        }
+    ]
+}

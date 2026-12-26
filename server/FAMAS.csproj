@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\..\spt-5.0\Spt50.Server.props" />
+
+  <PropertyGroup>
+    <AssemblyName>FAMAS</AssemblyName>
+    <RootNamespace>Famas</RootNamespace>
+    <Version>1.0.1</Version>
+    <Authors>20fpsguy</Authors>
+  </PropertyGroup>
+
+  <!-- The shared props only copy the dll. Bundles come from tools/build_bundles.py and are never committed. -->
+  <Target Name="DeployBundles" AfterTargets="Build" Condition="'$(Spt50Deploy)' != 'false'">
+    <ItemGroup>
+      <ModBundles Include="bundles\**\*.bundle" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModBundles)" DestinationFiles="@(ModBundles->'$(ServerModsDir)\$(AssemblyName)\bundles\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="bundles.json" DestinationFolder="$(ServerModsDir)\$(AssemblyName)" />
+  </Target>
+</Project>
