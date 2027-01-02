@@ -61,11 +61,11 @@ public class FamasLoader(
     private static readonly string Bipod = Id("bipod");
     private static readonly string Suppressor = Id("suppressor");
 
-    private record Part(
-        string Id, string Donor, string Bundle, string Name, string Short, string Description,
-        double Price, int Usd, double Weight, double Ergo, double Recoil);
+    private record Part(string Id, string Donor, string Bundle);
 
     private const string Mods = "assets/content/items/mods/";
+
+    private JsonObject live = null!;
 
     public Task OnLoadAsync(CancellationToken cancellationToken)
     {
@@ -83,63 +83,30 @@ public class FamasLoader(
 
     private void Load()
     {
+        live = JsonNode.Parse(File.ReadAllText(ModFile("stats.json")))!.AsObject();
+
         var parts = new[]
         {
-            new Part(Barrel, "62e7c7f3c34ea971710c32fc", Mods + "barrels/barrel_famas_giat_g2_mil_488mm_556x45.bundle",
-                "FAMAS G2 488mm 5.56x45 barrel", "G2 488mm", "Standard military length barrel for the FAMAS G2.",
-                9000, 70, 0.75, -20, 0),
-            new Part(Handguard, "67110d8d388bded67304ceb4", Mods + "recievers/reciever_famas_giat_g2_early_type.bundle",
-                "FAMAS G2 early type handguard", "G2 early", "Factory handguard of the early FAMAS G2.",
-                6000, 50, 0.3, 4, -2),
-            new Part(PgmpKit, "67110d8d388bded67304ceb4", Mods + "recievers/reciever_famas_giat_pgmp_mount_kit.bundle",
-                "FAMAS PGMP mount kit", "PGMP kit", "Rail kit for mounting optics and accessories on the FAMAS.",
-                14000, 110, 0.35, 2, -1),
-            new Part(Rail, "62ebba1fb658e07ef9082b5a", Mods + "mounts/mount_famas_noname_pgm_g2_picatinny_rail.bundle",
-                "FAMAS PGM Picatinny rail", "PGM rail", "Picatinny rail that sits on the FAMAS carry handle.",
-                5000, 40, 0.1, -1, 0),
-            new Part(BottomMount, "59eb7ebe86f7740b373438ce", Mods + "mounts/mount_famas_ops_solutions_g2_bottom_mount.bundle",
-                "FAMAS G2 Ops Solutions bottom mount", "G2 bottom", "Lower accessory mount for the FAMAS G2 handguard.",
-                6500, 55, 0.12, 0, 0),
-            new Part(MuzzleMount, "618407a850224f204c1da549", Mods + "muzzle/muzzle_famas_rds_vortex_long_suppressor_mount.bundle",
-                "FAMAS RDS Vortex long suppressor mount", "Vortex FAMAS", "Muzzle device that lets the FAMAS take a suppressor.",
-                7000, 60, 0.12, -1, -5),
-            new Part(Suppressor, "57da93632459771cb65bf83f", Mods + "silencers/silencer_base_rds_vortex_cf22c_556x45.bundle",
-                "RDS Vortex CF22C 5.56x45 suppressor", "Vortex CF22C", "Suppressor for the FAMAS Vortex muzzle mount.",
-                38000, 320, 0.55, -12, -9),
-            new Part(Cheek, "618167441cb55961fa0fdc71", Mods + "stocks/stock_famas_giat_g2_cheek.bundle",
-                "FAMAS G2 cheek rest", "G2 cheek", "Cheek rest for the FAMAS G2.",
-                2500, 20, 0.08, 1, -1),
-            new Part(Bipod, "622b397c9a3d4327e41843b6", "assets/content/weapons/animated_mods/bipods/bipod_famas_giat_famas_g2_std.bundle",
-                "FAMAS G2 bipod", "G2 bipod", "Folding bipod issued with the FAMAS.",
-                6000, 45, 0.2, -3, 0),
+            new Part(Barrel, "62e7c7f3c34ea971710c32fc", Mods + "barrels/barrel_famas_giat_g2_mil_488mm_556x45.bundle"),
+            new Part(Handguard, "67110d8d388bded67304ceb4", Mods + "recievers/reciever_famas_giat_g2_early_type.bundle"),
+            new Part(PgmpKit, "67110d8d388bded67304ceb4", Mods + "recievers/reciever_famas_giat_pgmp_mount_kit.bundle"),
+            new Part(Rail, "62ebba1fb658e07ef9082b5a", Mods + "mounts/mount_famas_noname_pgm_g2_picatinny_rail.bundle"),
+            new Part(BottomMount, "59eb7ebe86f7740b373438ce", Mods + "mounts/mount_famas_ops_solutions_g2_bottom_mount.bundle"),
+            new Part(MuzzleMount, "618407a850224f204c1da549", Mods + "muzzle/muzzle_famas_rds_vortex_long_suppressor_mount.bundle"),
+            new Part(Suppressor, "57da93632459771cb65bf83f", Mods + "silencers/silencer_base_rds_vortex_cf22c_556x45.bundle"),
+            new Part(Cheek, "618167441cb55961fa0fdc71", Mods + "stocks/stock_famas_giat_g2_cheek.bundle"),
+            new Part(Bipod, "622b397c9a3d4327e41843b6", "assets/content/weapons/animated_mods/bipods/bipod_famas_giat_famas_g2_std.bundle"),
         };
 
         foreach (var part in parts)
         {
-            Create(part.Id, part.Donor, part.Bundle, part.Name, part.Short, part.Description, part.Price, new JsonObject
-            {
-                ["Weight"] = part.Weight,
-                ["Ergonomics"] = part.Ergo,
-                ["Recoil"] = part.Recoil,
-            });
+            Create(part.Id, part.Donor, part.Bundle);
         }
 
-        Create(Gun, Aug, "assets/content/weapons/famas/weapon_giat_famas_g2_556x45_container.bundle",
-            "GIAT FAMAS G2 5.56x45 assault rifle", "FAMAS G2",
-            "French bullpup service rifle with a very high rate of fire. The G2 takes STANAG magazines.",
-            55000, new JsonObject
-            {
-                ["Weight"] = 2.4,
-                ["Ergonomics"] = 88,
-                ["bFirerate"] = 1050,
-                ["SingleFireRate"] = 650,
-                ["weapFireType"] = new JsonArray("single", "burst", "fullauto"),
-                ["BurstShotsCount"] = 3,
-                ["RecoilForceUp"] = 98,
-                ["RecoilForceBack"] = 280,
-                ["defMagType"] = "5c6d42cb2e2216000e69d7d1",
-                ["defAmmo"] = "54527a984bdc2d4e668b4567",
-            });
+        Create(Gun, Aug, "assets/content/weapons/famas/weapon_giat_famas_g2_556x45_container.bundle");
+        templateTable.Items[Gun].Properties!.DefMagType = live["presets"]!["default"]!.AsArray()
+            .Select(i => i!.GetValue<string>())
+            .First(i => templateTable.Items[i].Properties!.Cartridges?.Any() == true);
 
         SetSlots(Gun,
             ("mod_magazine", FilterOf(M4, "mod_magazine"), false),
@@ -186,17 +153,23 @@ public class FamasLoader(
             }
         }
 
-        AddPreset();
+        var standard = Assembly("preset", "default");
+        AddPreset("defaultpreset", "FAMAS G2", standard, Gun);
+        AddPreset("dppreset", "FAMAS G2 DeltaPoint", Assembly("dppreset", "dp"), null);
         foreach (var part in parts)
         {
-            Sell(Id(part.Id + "offer"), part.Usd, [new Item { Id = Id(part.Id + "offer"), Template = part.Id }]);
+            var offer = live["items"]![part.Id]!["offer"]!;
+            Sell(Id(part.Id + "offer"), offer["trader"]!.GetValue<string>(), offer["currency"]!.GetValue<string>(),
+                offer["price"]!.GetValue<double>(), offer["level"]!.GetValue<int>(), offer["limit"]!.GetValue<int>(),
+                [new Item { Id = Id(part.Id + "offer"), Template = part.Id }]);
         }
 
         AddMastery();
         AddToPmcs(Gun, [Gun, .. parts.Select(p => p.Id)]);
 
-        var assembled = Assembly("sale");
-        Sell(assembled[0].Id, 850, assembled);
+        // live has no trader offer for the whole rifle
+        var assembled = Assembly("sale", "default");
+        Sell(assembled[0].Id, Peacekeeper, Usd, 850, 2, 0, assembled);
         lootInjector.Queue(Gun, new LootSpawn { Mirror = Aug, Factor = 0.5 });
         foreach (var part in parts)
         {
@@ -208,7 +181,7 @@ public class FamasLoader(
     // Live's own compatibility lists, see tools/live_slots.py. Slots not listed there keep what was set above
     private void ApplyLiveSlots()
     {
-        var path = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location)!, "slots.json");
+        var path = ModFile("slots.json");
         foreach (var (tpl, slots) in JsonNode.Parse(File.ReadAllText(path))!.AsObject())
         {
             foreach (var slot in templateTable.Items[tpl].Properties!.Slots ?? [])
@@ -233,7 +206,7 @@ public class FamasLoader(
     private void AddMastery()
     {
         var config = globalTable.Configuration;
-        config.Mastering = [.. config.Mastering, new Mastering { Name = "FAMAS", Templates = [new MongoId(Gun)], Level2 = 350, Level3 = 500 }];
+        config.Mastering = [.. config.Mastering, new Mastering { Name = "FAMAS", Templates = [new MongoId(Gun)], Level2 = live["mastery"]!["level2"]!.GetValue<int>(), Level3 = live["mastery"]!["level3"]!.GetValue<int>() }];
     }
 
     private void AddToPmcs(string gun, List<string> ours)
@@ -253,7 +226,7 @@ public class FamasLoader(
             {
                 var slots = (templateTable.Items[tpl].Properties!.Slots ?? [])
                     .Where(s => s.Name != "mod_scope" && s.Name != "mod_tactical" && s.Name != "mod_foregrip"
-                        && !s.Name!.StartsWith("mod_tactical_") && s.Name != "mod_muzzle_000")
+                        && !s.Name!.StartsWith("mod_tactical_"))
                     .ToDictionary(s => s.Name!, s => s.Properties!.Filters!.First().Filter!.ToHashSet());
                 if (slots.Count > 0)
                 {
@@ -275,9 +248,11 @@ public class FamasLoader(
         }
     }
 
-    private void Create(string id, string donor, string bundle, string name, string shortName, string description,
-        double price, JsonObject props)
+    private void Create(string id, string donor, string bundle)
     {
+        var data = live["items"]![id]!;
+        var name = data["name"]!.GetValue<string>();
+        var price = data["price"]!.GetValue<double>();
         var source = templateTable.Items[donor];
         var result = customItemService.CreateItemFromClone(new NewItemFromCloneDetails
         {
@@ -290,7 +265,7 @@ public class FamasLoader(
             FleaPriceRoubles = price,
             Locales = new Dictionary<string, LocaleDetails>
             {
-                ["en"] = new() { Name = name, ShortName = shortName, Description = description },
+                ["en"] = new() { Name = name, ShortName = data["short"]!.GetValue<string>(), Description = data["description"]!.GetValue<string>() },
             },
         }, System.Reflection.Assembly.GetExecutingAssembly());
 
@@ -301,7 +276,7 @@ public class FamasLoader(
 
         var item = templateTable.Items[id];
         var merged = JsonNode.Parse(jsonUtil.Serialize(item.Properties)!)!.AsObject();
-        foreach (var (key, value) in props)
+        foreach (var (key, value) in data["props"]!.AsObject())
         {
             merged[key] = value?.DeepClone();
         }
@@ -329,51 +304,70 @@ public class FamasLoader(
 
     private static List<MongoId> Ids(params string[] ids) => ids.Select(i => new MongoId(i)).ToList();
 
-    private static List<Item> Assembly(string seed)
+    // Hangs each part of a live preset on the first open slot that takes it.
+    private List<Item> Assembly(string seed, string preset)
     {
-        var root = Id(seed + "gun");
-        var items = new List<Item> { new() { Id = root, Template = Gun } };
-        string Add(string tpl, string parent, string slot)
+        var left = live["presets"]![preset]!.AsArray().Select(i => i!.GetValue<string>()).Where(i => i != Gun).ToList();
+        var items = new List<Item> { new() { Id = Id(seed + "gun"), Template = Gun } };
+        for (var at = 0; at < items.Count; at++)
         {
-            var id = Id(seed + slot + tpl);
-            items.Add(new Item { Id = id, Template = tpl, ParentId = parent, SlotId = slot });
-            return id;
+            var parent = items[at];
+            foreach (var slot in templateTable.Items[parent.Template].Properties!.Slots ?? [])
+            {
+                var filter = slot.Properties!.Filters!.First().Filter!;
+                var tpl = left.FirstOrDefault(i => filter.Contains(new MongoId(i)));
+                if (tpl is null)
+                {
+                    continue;
+                }
+
+                left.Remove(tpl);
+                items.Add(new Item { Id = Id(seed + slot.Name + tpl), Template = tpl, ParentId = parent.Id, SlotId = slot.Name });
+            }
         }
 
-        var barrel = Add(Barrel, root, "mod_barrel");
-        var handguard = Add(Handguard, root, "mod_reciever");
-        Add(Bipod, handguard, "mod_bipod");
-        Add(Cheek, root, "mod_stock");
-        Add("5c6d42cb2e2216000e69d7d1", root, "mod_magazine");
+        if (left.Count > 0)
+        {
+            logger.Warning($"[FAMAS] {preset} preset: no slot for {string.Join(", ", left)}");
+        }
+
         return items;
     }
 
-    private void AddPreset()
+    private void AddPreset(string seed, string name, List<Item> items, string? encyclopedia)
     {
-        var items = Assembly("preset");
-        var id = Id("defaultpreset");
+        var id = Id(seed);
         globalTable.ItemPresets[id] = new Preset
         {
             Id = id,
             Type = "Preset",
-            Name = "FAMAS G2",
+            Name = name,
             Parent = items[0].Id,
             Items = items,
-            Encyclopedia = Gun,
+            Encyclopedia = encyclopedia,
             ChangeWeaponName = false,
         };
     }
 
-    private void Sell(MongoId offer, int price, List<Item> items)
+    private void Sell(MongoId offer, string trader, string currency, double price, int level, int limit, List<Item> items)
     {
-        var assort = tradersTable[Peacekeeper].Assort!;
+        var assort = tradersTable[trader].Assort!;
         items[0].ParentId = "hideout";
         items[0].SlotId = "hideout";
         items[0].Upd = new Upd { UnlimitedCount = true, StackObjectsCount = 9999999 };
+        if (limit > 0)
+        {
+            items[0].Upd!.BuyRestrictionMax = limit;
+            items[0].Upd!.BuyRestrictionCurrent = 0;
+        }
+
         assort.Items.AddRange(items);
-        assort.BarterScheme[offer] = [[new BarterScheme { Count = price, Template = Usd }]];
-        assort.LoyalLevelItems[offer] = 2;
+        assort.BarterScheme[offer] = [[new BarterScheme { Count = price, Template = currency }]];
+        assort.LoyalLevelItems[offer] = level;
     }
+
+    private static string ModFile(string name) => System.IO.Path.Combine(
+        System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location)!, name);
 
     // Stable ids so saved profiles keep their items across restarts.
     private static string Id(string salt) =>

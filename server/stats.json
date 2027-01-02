@@ -1,0 +1,383 @@
+{
+ "items": {
+  "d8ba3599721334d1eb35e352": {
+   "name": "GIAT FAMAS G2 5.56x45 assault rifle",
+   "short": "FAMAS G2",
+   "description": "A French bullpup assault rifle chambered in 5.56x45mm NATO. The G2 is a modernized variant of the FAMAS featuring compatibility with standard NATO magazines. Manufactured by GIAT Industries.",
+   "price": 24371,
+   "offer": {
+    "trader": "5935c25fb3acc3127c3d8cd9",
+    "currency": "5696686a4bdc2da3298b456a",
+    "level": 2,
+    "limit": 0,
+    "price": 348
+   },
+   "props": {
+    "Weight": 2.15,
+    "Width": 3,
+    "Height": 1,
+    "ExtraSizeUp": 0,
+    "ExtraSizeDown": 0,
+    "ExtraSizeLeft": 0,
+    "ExtraSizeRight": 0,
+    "ExtraSizeForceAdd": false,
+    "ConflictingItems": [],
+    "Ergonomics": 48,
+    "RecoilForceUp": 103,
+    "RecoilForceBack": 285,
+    "RecolDispersion": 10,
+    "RecoilAngle": 90,
+    "CameraSnap": 3.5,
+    "DeviationMax": 23,
+    "DeviationCurve": 1.35,
+    "CenterOfImpact": 0.01,
+    "bFirerate": 1050,
+    "bEffDist": 500,
+    "IronSightRange": 100,
+    "SightingRange": 100,
+    "RepairCost": 166,
+    "MaxDurability": 100,
+    "weapFireType": [
+     "single",
+     "burst",
+     "fullauto"
+    ],
+    "defAmmo": "54527a984bdc2d4e668b4567"
+   }
+  },
+  "680d0615d3c41bff3000cfa3": {
+   "name": "FAMAS G2 5.56x45 488mm barrel",
+   "short": "G2 488mm",
+   "description": "A standard 488mm (18 inch) barrel for the FAMAS G2 assault rifle chambered in 5.56x45mm NATO.",
+   "price": 27127,
+   "offer": {
+    "trader": "5935c25fb3acc3127c3d8cd9",
+    "currency": "569668774bdc2da2298b4568",
+    "price": 291,
+    "level": 3,
+    "limit": 10
+   },
+   "props": {
+    "Weight": 0.85,
+    "Width": 3,
+    "Height": 1,
+    "ExtraSizeUp": 0,
+    "ExtraSizeDown": 0,
+    "ExtraSizeLeft": 1,
+    "ExtraSizeRight": 0,
+    "ExtraSizeForceAdd": false,
+    "ConflictingItems": [
+     "5c0e2f5cd174af02a012cfc9",
+     "5ae30db85acfc408fb139a05",
+     "55d459824bdc2d892f8b4573",
+     "5c78f2792e221600106f4683",
+     "5c78f26f2e221601da3581d1",
+     "5d00e0cbd7ad1a6c6566a42d",
+     "5d00f63bd7ad1a59283b1c1e",
+     "68a63cdac92ee33ffa01bf5f",
+     "68a63cc0c92ee33ffa01bf5c",
+     "68a63cb3e1fb670852024664"
+    ],
+    "Ergonomics": -27,
+    "Recoil": -10.5,
+    "Accuracy": 0,
+    "Loudness": 0,
+    "Velocity": 0,
+    "HeatFactor": 0.96,
+    "CoolFactor": 0.96,
+    "DurabilityBurnModificator": 1,
+    "CenterOfImpact": 0.041,
+    "DeviationCurve": 1.35,
+    "DeviationMax": 23
+   }
+  },
+  "01db89421b8fa7ef0cc19f9b": {
+   "name": "FAMAS G2 early-type upper assembly",
+   "short": "G2 Early",
+   "description": "An early-pattern upper assembly for the FAMAS G2 rifle featuring an integrated carrying handle and iron sights.",
+   "price": 4115,
+   "offer": {
+    "trader": "5935c25fb3acc3127c3d8cd9",
+    "currency": "569668774bdc2da2298b4568",
+    "price": 44,
+    "level": 3,
+    "limit": 10
+   },
+   "props": {
+    "Weight": 0.35,
+    "Width": 2,
+    "Height": 1,
+    "ExtraSizeUp": 0,
+    "ExtraSizeDown": 0,
+    "ExtraSizeLeft": 0,
+    "ExtraSizeRight": 0,
+    "ExtraSizeForceAdd": false,
+    "ConflictingItems": [],
+    "Ergonomics": 13,
+    "Recoil": 0,
+    "Accuracy": 0,
+    "Loudness": 0,
+    "Velocity": 0,
+    "HeatFactor": 1,
+    "CoolFactor": 1,
+    "DurabilityBurnModificator": 0.97
+   }
+  },
+  "cfa087506d4748c9ace25c04": {
+   "name": "FAMAS PGMP upper assembly",
+   "short": "PGMP",
+   "description": "A modernized upper assembly for the FAMAS rifle featuring the PGMP (Poign\u00e9e Garde-Main Polyvalente) system for mounting optical sights and additional accessories.",
+   "price": 7651,
+   "offer": {
+    "trader": "5935c25fb3acc3127c3d8cd9",
+    "currency": "569668774bdc2da2298b4568",
+    "price": 82,
+    "level": 3,
+    "limit": 10
+   },
+   "props": {
+    "Weight": 0.4,
+    "Width": 2,
+    "Height": 1,
+    "ExtraSizeUp": 0,
+    "ExtraSizeDown": 0,
+    "ExtraSizeLeft": 0,
+    "ExtraSizeRight": 0,
+    "ExtraSizeForceAdd": false,
+    "ConflictingItems": [],
+    "Ergonomics": 11,
+    "Recoil": 0,
+    "Accuracy": 0,
+    "Loudness": 0,
+    "Velocity": 0,
+    "HeatFactor": 1,
+    "CoolFactor": 1,
+    "DurabilityBurnModificator": 0.97
+   }
+  },
+  "b99fb34f4fc6d71626076aaf": {
+   "name": "FAMAS G2 PGM rail",
+   "short": "PGM",
+   "description": "A Picatinny rail for mounting optical sights on the carrying handle of the FAMAS G2 rifle.",
+   "price": 2000,
+   "offer": {
+    "trader": "5935c25fb3acc3127c3d8cd9",
+    "currency": "569668774bdc2da2298b4568",
+    "price": 21,
+    "level": 1,
+    "limit": 5
+   },
+   "props": {
+    "Weight": 0.09,
+    "Width": 2,
+    "Height": 1,
+    "ExtraSizeUp": 0,
+    "ExtraSizeDown": 0,
+    "ExtraSizeLeft": 0,
+    "ExtraSizeRight": 0,
+    "ExtraSizeForceAdd": false,
+    "ConflictingItems": [],
+    "Ergonomics": -1,
+    "Recoil": 0,
+    "Accuracy": 0,
+    "Loudness": 0,
+    "Velocity": 0,
+    "HeatFactor": 1,
+    "CoolFactor": 1,
+    "DurabilityBurnModificator": 1
+   }
+  },
+  "82587719abdf6daabb5668f2": {
+   "name": "FAMAS G2 Ops Solutions bottom mount",
+   "short": "OPS G2",
+   "description": "A bottom rail for FAMAS rifles that allows installation of foregrips and other devices. Manufactured by Ops Solutions.",
+   "price": 2125,
+   "offer": {
+    "trader": "5935c25fb3acc3127c3d8cd9",
+    "currency": "5696686a4bdc2da3298b456a",
+    "level": 2,
+    "limit": 0,
+    "price": 30
+   },
+   "props": {
+    "Weight": 0.075,
+    "Width": 1,
+    "Height": 1,
+    "ExtraSizeUp": 0,
+    "ExtraSizeDown": 0,
+    "ExtraSizeLeft": 0,
+    "ExtraSizeRight": 0,
+    "ExtraSizeForceAdd": false,
+    "ConflictingItems": [],
+    "Ergonomics": -0.25,
+    "Recoil": 0,
+    "Accuracy": 0,
+    "Loudness": 0,
+    "Velocity": 0,
+    "HeatFactor": 1,
+    "CoolFactor": 1,
+    "DurabilityBurnModificator": 1
+   }
+  },
+  "304de7b364e4c63d2a24a941": {
+   "name": "FAMAS RDS Vortex long suppressor mount",
+   "short": "Vortex",
+   "description": "An extended muzzle device for the FAMAS rifle designed to accommodate RDS Industrie Vortex sound suppressors.",
+   "price": 2990,
+   "offer": {
+    "trader": "5a7c2eca46aef81a7ca2145d",
+    "currency": "5696686a4bdc2da3298b456a",
+    "price": 31,
+    "level": 3,
+    "limit": 10
+   },
+   "props": {
+    "Weight": 0.12,
+    "Width": 1,
+    "Height": 1,
+    "ExtraSizeUp": 0,
+    "ExtraSizeDown": 0,
+    "ExtraSizeLeft": 0,
+    "ExtraSizeRight": 0,
+    "ExtraSizeForceAdd": false,
+    "ConflictingItems": [],
+    "Ergonomics": -1,
+    "Recoil": 0,
+    "Accuracy": 0,
+    "Loudness": 0,
+    "Velocity": 0,
+    "HeatFactor": 1,
+    "CoolFactor": 1,
+    "DurabilityBurnModificator": 1
+   }
+  },
+  "d87908a48c6aacd5d512bae4": {
+   "name": "FAMAS G2 cheek rest",
+   "short": "G2 Cheek",
+   "description": "A standard cheek rest for the FAMAS G2 rifle. Manufactured by GIAT Industries.",
+   "price": 3716,
+   "offer": {
+    "trader": "5935c25fb3acc3127c3d8cd9",
+    "currency": "569668774bdc2da2298b4568",
+    "price": 40,
+    "level": 3,
+    "limit": 10
+   },
+   "props": {
+    "Weight": 0.12,
+    "Width": 1,
+    "Height": 1,
+    "ExtraSizeUp": 0,
+    "ExtraSizeDown": 0,
+    "ExtraSizeLeft": 0,
+    "ExtraSizeRight": 0,
+    "ExtraSizeForceAdd": false,
+    "ConflictingItems": [],
+    "Ergonomics": 10,
+    "Recoil": 0,
+    "Accuracy": 0,
+    "Loudness": 0,
+    "Velocity": 0,
+    "HeatFactor": 1,
+    "CoolFactor": 1,
+    "DurabilityBurnModificator": 1
+   }
+  },
+  "73a02be8b3b3c127c857eb23": {
+   "name": "FAMAS folding bipod",
+   "short": "FAMAS BP",
+   "description": "A standard folding bipod for the FAMAS rifle. Manufactured by GIAT Industries.",
+   "price": 4300,
+   "offer": {
+    "trader": "5935c25fb3acc3127c3d8cd9",
+    "currency": "569668774bdc2da2298b4568",
+    "price": 46,
+    "level": 3,
+    "limit": 10
+   },
+   "props": {
+    "Weight": 0.35,
+    "Width": 2,
+    "Height": 1,
+    "ExtraSizeUp": 0,
+    "ExtraSizeDown": 0,
+    "ExtraSizeLeft": 0,
+    "ExtraSizeRight": 0,
+    "ExtraSizeForceAdd": false,
+    "ConflictingItems": [
+     "82587719abdf6daabb5668f2"
+    ],
+    "Ergonomics": -4,
+    "Recoil": 0,
+    "Accuracy": 0,
+    "Loudness": 0,
+    "Velocity": 0,
+    "HeatFactor": 1,
+    "CoolFactor": 1,
+    "DurabilityBurnModificator": 1
+   }
+  },
+  "489e6d9928bf39ed50d58a61": {
+   "name": "RDS Vortex CF-22C 5.56x45 sound suppressor",
+   "short": "CF-22C",
+   "description": "A sound suppressor for 5.56x45mm firearms equipped with compatible muzzle devices. Manufactured by the French company RDS Industrie.",
+   "price": 45999,
+   "offer": {
+    "trader": "5a7c2eca46aef81a7ca2145d",
+    "currency": "5696686a4bdc2da3298b456a",
+    "price": 472,
+    "level": 4,
+    "limit": 10
+   },
+   "props": {
+    "Weight": 0.5,
+    "Width": 2,
+    "Height": 1,
+    "ExtraSizeUp": 0,
+    "ExtraSizeDown": 0,
+    "ExtraSizeLeft": 1,
+    "ExtraSizeRight": 0,
+    "ExtraSizeForceAdd": true,
+    "ConflictingItems": [],
+    "Ergonomics": -13,
+    "Recoil": -7.0,
+    "Accuracy": 0,
+    "Loudness": -18,
+    "Velocity": 0.7,
+    "HeatFactor": 1.14,
+    "CoolFactor": 1.03,
+    "DurabilityBurnModificator": 1.71
+   }
+  }
+ },
+ "presets": {
+  "default": [
+   "d8ba3599721334d1eb35e352",
+   "61840bedd92c473c77021635",
+   "01db89421b8fa7ef0cc19f9b",
+   "73a02be8b3b3c127c857eb23",
+   "d87908a48c6aacd5d512bae4",
+   "680d0615d3c41bff3000cfa3"
+  ],
+  "dp": [
+   "d8ba3599721334d1eb35e352",
+   "61840bedd92c473c77021635",
+   "cfa087506d4748c9ace25c04",
+   "73a02be8b3b3c127c857eb23",
+   "58d2664f86f7747fec5834f6",
+   "58d268fc86f774111273f8c2",
+   "d87908a48c6aacd5d512bae4",
+   "680d0615d3c41bff3000cfa3",
+   "304de7b364e4c63d2a24a941",
+   "489e6d9928bf39ed50d58a61",
+   "82587719abdf6daabb5668f2",
+   "588226d124597767ad33f787",
+   "689c8981bce76ccfbf01862f",
+   "689c887cd18a3665b8045743"
+  ]
+ },
+ "mastery": {
+  "level2": 600,
+  "level3": 1300
+ }
+}

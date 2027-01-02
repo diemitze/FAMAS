@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+- The DeltaPoint weapon preset from live
+
+### Changed
+- Stats, names, descriptions, weapon mastery and the default preset now match live
+- Parts are sold by Peacekeeper and Mechanic at live loyalty levels, prices and buy limits
+
+### Fixed
+- PMCs with the Vortex muzzle mount now get its suppressor
+
 ## 1.0.2
 
 ### Fixed
